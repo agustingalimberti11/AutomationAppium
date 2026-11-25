@@ -13,7 +13,7 @@ Característica: Inicio de sesión
     Cuando ingreso el usuario "bob@example.com"
     Y ingreso la contraseña "10203040"
     Y envío el formulario de login
-    Entonces veo el catálogo de productos
+    Entonces veo el titulo "Products"
 
   Escenario: Validar que la contraseña es obligatoria
     Cuando ingreso el usuario "bob@example.com"

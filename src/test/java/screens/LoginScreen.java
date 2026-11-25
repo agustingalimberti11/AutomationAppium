@@ -22,6 +22,12 @@ public class LoginScreen extends BaseScreen{
     @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/nameET")
     private WebElement usuario;
 
+    @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/passwordErrorTV")
+    private WebElement errorPassword;
+
+    @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/nameErrorTV")
+    private WebElement errorUsuario;
+
     public LoginScreen(AndroidDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
@@ -55,5 +61,13 @@ public class LoginScreen extends BaseScreen{
 
     public boolean muestraCampoUsuario() {
         return esperarVisible(usuario).isDisplayed();
+    }
+
+    public String textoErrorPassword(){
+        return esperarVisible(errorPassword).getText();
+    }
+
+    public String textoErrorUsuario() {
+        return esperarVisible(errorUsuario).getText();
     }
 }

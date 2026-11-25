@@ -30,7 +30,7 @@ public class ProductoScreen extends BaseScreen {
     }
 
     public String textoPrecio() {
-        return esperarVisible(precio).getText();
+        return esperarVisible(precio).getText().replaceAll("\\s+", "");
     }
 
     public void agregarAlCarrito() {
