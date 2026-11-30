@@ -18,13 +18,14 @@ public class Hooks {
     }
 
 
-    @Before
+
+    @Before(order = 0)
     public void abrirApp() throws IOException {
         contexto.abrir();
     }
 
 
-    @After
+    @After (order = 0)
     public void cerrarApp(Scenario escenario){
         try {
             if (escenario.isFailed() && contexto.driver() != null) {

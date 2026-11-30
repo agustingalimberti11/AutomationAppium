@@ -3,6 +3,7 @@ package steps;
 import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
 import io.cucumber.java.es.Entonces;
+import io.qameta.allure.Step;
 import util.ContextoEscenario;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -17,12 +18,14 @@ public class LoginSteps {
 
 
     @Dado("que estoy en la pantalla de login")
+    @Step("Abrir y esperar la pantalla del login")
     public void que_estoy_en_la_pantalla_de_login() {
         contexto.home().irALogin();
         contexto.login().esperarPantalla();
     }
 
     @Cuando("ingreso el usuario {string}")
+    @Step("Completar usuario: {string}")
     public void ingreso_el_usuario(String string) {
         contexto.login().escribirUsuario(string);
     }
@@ -31,6 +34,7 @@ public class LoginSteps {
         contexto.login().escribirPassword(string);
     }
     @Cuando("envío el formulario de login")
+    @Step("Enviar el formulario de inicio de sesion")
     public void envío_el_formulario_de_login() {
         contexto.login().tapLogin();
     }
