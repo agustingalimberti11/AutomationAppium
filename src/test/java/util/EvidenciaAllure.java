@@ -36,4 +36,14 @@ public class EvidenciaAllure {
                 """.formatted(escenario.getName(), escenario.getStatus(), escenario.getUri(),
                 escenario.getLine(), escenario.getSourceTagNames(), dispositivo);
     }
+
+    @Attachment(value = "{nombre}", type = "video/mp4", fileExtension = ".mp4")
+    public byte[] adjuntarVideo(String nombre, byte[] video) {
+        return video;
+    }
+
+    @Attachment(value = "Logcat de Android al fallar", type = "text/plain", fileExtension = ".txt")
+    public String adjuntarLogcat(String logs) {
+        return logs;
+    }
 }
